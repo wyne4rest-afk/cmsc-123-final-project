@@ -1,3 +1,27 @@
+/*  # for the pragma once
+    what does the pragma once do? well it basically tells the compiler to include this header only once
+    even if several files include it without this since crypto_utils.h as well as vault.h uses this header
+    it will cause the redefinition of this code which is an error per compiler.
+
+    # for the <array> <cstdint> <string> libraries that are included
+    <array>
+    The reason why they are included is because in the <array> there is this std::array which is a fixed
+    -sized array wrapper that is basically safer than the raw C array because this array type knows its size
+    and can also be copied and compared directly by using the == operator.
+
+    <cstdint>
+    For the cstdint on the other hand, it provides with the fixed-width integer types like uint8_t which is
+    basically unsigned integer with size of exactly 8 bits. The reason why we include it? is because SHA-256
+    is dependent on the exact bit widths which is just 256 bits to which will be parsed later as an array of
+    uint8_t with the size of 32 because 256 is just 32, 8 bits.
+
+    <string>
+    This one is here because it brings std::string which helps the hash() function for its input and toBytes()
+    for its output.
+
+
+*/
+
 #pragma once
 #include <array>
 #include <cstdint>
