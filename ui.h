@@ -1,9 +1,10 @@
-// ui.h - menu rendering
 #pragma once
 #include <iostream>
 
+using namespace std;
+
 inline void printMenu() {
-    std::cout << "\n+--------------------------------+\n"
+    cout << "\n+--------------------------------+\n"
                  "|        PASSWORD MANAGER        |\n"
                  "+--------------------------------+\n"
                  "| 1) Add / update entry          |\n"
