@@ -52,6 +52,21 @@
     proceeds to do the trick. With this, for you teo get the correct hash you must copy the exact 32bit that is part of the
     K array.
 
+    # for the rotr
+    This is basically a function that rotates the bits of a 32-bit value right by n bits fall off and are lost, and the top n
+    bits becomes zeroes. Just like how you push a line of boxes on the edge of a cliff. uint32_t is the return type here obviously.
+    And the part that says return (x >> n) | (x << 32-n) is basically doing a bitwise or on the result of (x >> n) with the result.
+    For example you have an 8 bit 10110001 and you are going to rotate this by 3, instead of you doing loops you can easily do this
+    by doing the function of rotr which is (x >> n) | (x << 8-n) in our case. So for (x >> n) this will give us 00010110 beacause
+    those 001 fell off "the cliff analogy". and how are you going to put those who fell off on the head of the 8 bit? Well, you are
+    just going to add them to the front by doing the | (bitwise OR) operation which is basically addition. How? you say? Remember you
+    have that x << 8-n part well this one shifts ur bits to the right until the three bits that fell off are there. This way you can
+    just add them and you will get the rotation to the right of the 8 bit number that you gave. So then the result for that (x << 8-3)
+    will be 00100000 and when you add (OR) them with the result of (x >> 3) you will have 001110110 which is the rotation to the right
+    of the 8 bit digit that you gave.
+
+    # 
+
 */
 
 #pragma once
