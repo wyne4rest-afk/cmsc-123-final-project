@@ -19,6 +19,38 @@
     This one is here because it brings std::string which helps the hash() function for its input and toBytes()
     for its output.
 
+    # Now for the using namespace std;
+    The reason why we used this is for the sake of cleanliness sa amo code since maomit namo ang paggamit anang
+    std:: nga prefix on every functions that reside on the standard library.
+
+    # namespace sha256{ ... }
+    This one is just for grouping everything inside under the name sha256 so for later you will call te declared
+    functions as sha256::hash( ... ) for example and as well as the toBytes( ... ) under there. This will prevent
+    name clashes kay basin naay lahi nga declaration sa hash() on another libraries. Then the compiler will know
+    which hash( ... ) are you talking about.
+
+    # using Digest = array <uint8_t, 32>
+    This one creates a type alias basically saying Digest now is the another name for array <uint8_t, 32> which is
+    an array of 32 bytes (8 bits) which is equal to 256 bits basically the one needed for SHA-256 output. This is
+    so that a digest always fits exaclty. Instead of writing a long type (array <uint8_t, 32>) you will just type
+    Digest for example you are trying to put now the result of the hash into Digest. Then you will just say inline
+    Digest hash(const string& msg).
+
+    # Now for the K[64] part
+    This is an array of 64 unsigned 32-bit values one per round of algorithm. What does that constexpr mean? 
+    Well that means that this array (K[64]) have its values all constant or fixed at compile time, that means that
+    it can never change. And the Inline here lets the variable be defined in a header that several files include
+    you can think of it as somewhat similar analogy to a global variable in a monolithic code. When you declare a
+    global variable it can be accessed by any function. This prevents the errror "multiple defintion" well the only 
+    caveat here is that this one needs C++17 to work.
+
+    - Why need this random-looking array? This array is not random - while it may look like one - it is not. Each one
+    is the first 32 bits of the fractional part of the cube root of one of the first 64 prime numbers (2, 3, 5, 7, 11, ...).
+    One example is that 0x428a2f98 which comes from the cubreroot of 2. Why this? you say? well this is used because we
+    want to tell you that there is none or no algorithm that we hide that it can give us backdoor and know your passwords.
+    Basically it is similar to the thought of magicians telling the audience that there is nothing in his sleeve before he 
+    proceeds to do the trick. With this, for you teo get the correct hash you must copy the exact 32bit that is part of the
+    K array.
 
 */
 
